@@ -1,5 +1,12 @@
 # Changelog
 
+# [2.12.0](https://github.com/MONEI/monei-python-sdk/compare/v2.11.0...v2.12.0) (2026-12-02)
+
+
+### Features
+
+* add the Webhooks API ([43cdf23](https://github.com/MONEI/monei-python-sdk/commit/43cdf239a188bdac2287d1379883613899658811))
+
 # [2.11.0](https://github.com/MONEI/monei-python-sdk/compare/v2.10.0...v2.11.0) (2026-11-24)
 
 
