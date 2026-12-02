@@ -420,6 +420,15 @@ class Configuration(object):
                     "AccountId",
                 ),
             }
+        if "UCPPlatformKey" in self.api_key:
+            auth["UCPPlatformKey"] = {
+                "type": "api_key",
+                "in": "header",
+                "key": "Authorization",
+                "value": self.get_api_key_with_prefix(
+                    "UCPPlatformKey",
+                ),
+            }
         return auth
 
     def to_debug_report(self):

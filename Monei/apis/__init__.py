@@ -26,4 +26,6 @@ from Monei.api.prices_api import PricesApi
 from Monei.api.products_api import ProductsApi
 from Monei.api.subscriptions_api import SubscriptionsApi
 from Monei.api.tax_rates_api import TaxRatesApi
+from Monei.api.ucp_api import UCPApi
 from Monei.api.verification_of_payee_api import VerificationOfPayeeApi
+from Monei.api.webhooks_api import WebhooksApi
