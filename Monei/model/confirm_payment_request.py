@@ -186,7 +186,7 @@ class ConfirmPaymentRequest(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             payment_method (ConfirmPaymentRequestPaymentMethod): [optional]  # noqa: E501
-            generate_payment_token (bool): If set to true a permanent token that represents a payment method used in the payment will be generated. . [optional] if omitted the server will use the default value of False  # noqa: E501
+            generate_payment_token (bool): If set to true a permanent token that represents a payment method used in the payment will be generated. Omit this field for UCP agent tokens. Setting it to `true` causes error `E232`. . [optional] if omitted the server will use the default value of False  # noqa: E501
             customer (PaymentCustomer): [optional]  # noqa: E501
             billing_details (PaymentBillingDetails): [optional]  # noqa: E501
             shipping_details (PaymentShippingDetails): [optional]  # noqa: E501
@@ -287,7 +287,7 @@ class ConfirmPaymentRequest(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             payment_method (ConfirmPaymentRequestPaymentMethod): [optional]  # noqa: E501
-            generate_payment_token (bool): If set to true a permanent token that represents a payment method used in the payment will be generated. . [optional] if omitted the server will use the default value of False  # noqa: E501
+            generate_payment_token (bool): If set to true a permanent token that represents a payment method used in the payment will be generated. Omit this field for UCP agent tokens. Setting it to `true` causes error `E232`. . [optional] if omitted the server will use the default value of False  # noqa: E501
             customer (PaymentCustomer): [optional]  # noqa: E501
             billing_details (PaymentBillingDetails): [optional]  # noqa: E501
             shipping_details (PaymentShippingDetails): [optional]  # noqa: E501
