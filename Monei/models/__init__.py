@@ -130,6 +130,7 @@ from Monei.model.payment_payment_method_sepa import PaymentPaymentMethodSepa
 from Monei.model.payment_payment_method_trustly import PaymentPaymentMethodTrustly
 from Monei.model.payment_payment_methods import PaymentPaymentMethods
 from Monei.model.payment_refund_reason import PaymentRefundReason
+from Monei.model.payment_retry_advice import PaymentRetryAdvice
 from Monei.model.payment_sequence import PaymentSequence
 from Monei.model.payment_sequence_recurring import PaymentSequenceRecurring
 from Monei.model.payment_session_details import PaymentSessionDetails
