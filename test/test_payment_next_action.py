@@ -57,6 +57,32 @@ class TestPaymentNextAction(unittest.TestCase):
         self.assertEqual(payment.next_action.type, "INSTALLMENT_SELECT")
         self.assertNotIn("must_redirect", payment.next_action)
 
+    def test_deserializes_currency_select_payment(self):
+        """A payment with a dynamic currency conversion offer comes back with CURRENCY_SELECT.
+        The enum check raises on a type it does not list."""
+        response = MagicMock()
+        response.data = json.dumps(
+            {
+                "id": "af6029f80f5fc73a8ad2753eea0b1be0",
+                "amount": 110,
+                "currency": "EUR",
+                "accountId": "aa9333ba-82de-400c-9ae7-087b9f8d2242",
+                "livemode": False,
+                "status": "PENDING",
+                "nextAction": {
+                    "type": "CURRENCY_SELECT",
+                    "mustRedirect": True,
+                    "redirectUrl": "https://secure.monei.com/payments/af6029f80f5fc73a8ad2753eea0b1be0/currency",
+                },
+            }
+        )
+        response.getheader.return_value = "application/json"
+
+        payment = Monei.ApiClient().deserialize(response, (Payment,), True)
+
+        self.assertEqual(payment.next_action.type, "CURRENCY_SELECT")
+        self.assertTrue(payment.next_action.must_redirect)
+
 
 if __name__ == "__main__":
     unittest.main()
