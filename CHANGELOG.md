@@ -1,5 +1,12 @@
 # Changelog
 
+# [2.14.0](https://github.com/MONEI/monei-python-sdk/compare/v2.13.0...v2.14.0) (2026-12-15)
+
+
+### Features
+
+* add the CURRENCY_SELECT next action type ([#22](https://github.com/MONEI/monei-python-sdk/issues/22)) ([4ab2890](https://github.com/MONEI/monei-python-sdk/commit/4ab289057d13ad5bc76b0ede7129f6b6013f9ed6))
+
 # [2.13.0](https://github.com/MONEI/monei-python-sdk/compare/v2.12.0...v2.13.0) (2026-12-15)
 
 
