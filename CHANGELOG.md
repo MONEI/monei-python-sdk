@@ -1,5 +1,12 @@
 # Changelog
 
+# [2.13.0](https://github.com/MONEI/monei-python-sdk/compare/v2.12.0...v2.13.0) (2026-12-15)
+
+
+### Features
+
+* add retryAdvice and retryAfter to Payment ([#21](https://github.com/MONEI/monei-python-sdk/issues/21)) ([e503977](https://github.com/MONEI/monei-python-sdk/commit/e503977747d04cb0d62b685b7f5d51ea64003f03))
+
 # [2.12.0](https://github.com/MONEI/monei-python-sdk/compare/v2.11.0...v2.12.0) (2026-12-02)
 
 
