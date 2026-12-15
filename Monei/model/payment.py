@@ -35,6 +35,7 @@ def lazy_import():
     from Monei.model.payment_last_refund_reason import PaymentLastRefundReason
     from Monei.model.payment_next_action import PaymentNextAction
     from Monei.model.payment_payment_method import PaymentPaymentMethod
+    from Monei.model.payment_retry_advice import PaymentRetryAdvice
     from Monei.model.payment_sequence import PaymentSequence
     from Monei.model.payment_session_details import PaymentSessionDetails
     from Monei.model.payment_shipping_details import PaymentShippingDetails
@@ -48,6 +49,7 @@ def lazy_import():
     globals()["PaymentLastRefundReason"] = PaymentLastRefundReason
     globals()["PaymentNextAction"] = PaymentNextAction
     globals()["PaymentPaymentMethod"] = PaymentPaymentMethod
+    globals()["PaymentRetryAdvice"] = PaymentRetryAdvice
     globals()["PaymentSequence"] = PaymentSequence
     globals()["PaymentSessionDetails"] = PaymentSessionDetails
     globals()["PaymentShippingDetails"] = PaymentShippingDetails
@@ -128,6 +130,8 @@ class Payment(ModelNormal):
             "authorization_code": (str,),  # noqa: E501
             "status_code": (str,),  # noqa: E501
             "status_message": (str,),  # noqa: E501
+            "retry_advice": (PaymentRetryAdvice,),  # noqa: E501
+            "retry_after": (int,),  # noqa: E501
             "customer_id": (str,),  # noqa: E501
             "customer": (PaymentCustomer,),  # noqa: E501
             "shop": (PaymentShop,),  # noqa: E501
@@ -170,6 +174,8 @@ class Payment(ModelNormal):
         "authorization_code": "authorizationCode",  # noqa: E501
         "status_code": "statusCode",  # noqa: E501
         "status_message": "statusMessage",  # noqa: E501
+        "retry_advice": "retryAdvice",  # noqa: E501
+        "retry_after": "retryAfter",  # noqa: E501
         "customer_id": "customerId",  # noqa: E501
         "customer": "customer",  # noqa: E501
         "shop": "shop",  # noqa: E501
@@ -249,6 +255,8 @@ class Payment(ModelNormal):
             authorization_code (str): Unique identifier provided by the bank performing transaction. . [optional]  # noqa: E501
             status_code (str): Payment status code. . [optional]  # noqa: E501
             status_message (str): Human readable status message, can be displayed to a user. . [optional]  # noqa: E501
+            retry_advice (PaymentRetryAdvice): [optional]  # noqa: E501
+            retry_after (int): The earliest time at which you can charge the same card or account again. Measured in seconds since the Unix epoch. Present only when `retryAdvice` is `RETRY_LATER` and MONEI knows this time. . [optional]  # noqa: E501
             customer_id (str): The [customer](https://docs.monei.com/apis/rest/customers-create/) this payment belongs to. Linking a payment to a customer saves its payment method under that customer and groups the buyer's payments together.  Not to be confused with `paymentMethod.trustly.customerId`, which is an identifier Trustly returns for its own account holder and is unrelated. . [optional]  # noqa: E501
             customer (PaymentCustomer): [optional]  # noqa: E501
             shop (PaymentShop): [optional]  # noqa: E501
@@ -382,6 +390,8 @@ class Payment(ModelNormal):
             authorization_code (str): Unique identifier provided by the bank performing transaction. . [optional]  # noqa: E501
             status_code (str): Payment status code. . [optional]  # noqa: E501
             status_message (str): Human readable status message, can be displayed to a user. . [optional]  # noqa: E501
+            retry_advice (PaymentRetryAdvice): [optional]  # noqa: E501
+            retry_after (int): The earliest time at which you can charge the same card or account again. Measured in seconds since the Unix epoch. Present only when `retryAdvice` is `RETRY_LATER` and MONEI knows this time. . [optional]  # noqa: E501
             customer_id (str): The [customer](https://docs.monei.com/apis/rest/customers-create/) this payment belongs to. Linking a payment to a customer saves its payment method under that customer and groups the buyer's payments together.  Not to be confused with `paymentMethod.trustly.customerId`, which is an identifier Trustly returns for its own account holder and is unrelated. . [optional]  # noqa: E501
             customer (PaymentCustomer): [optional]  # noqa: E501
             shop (PaymentShop): [optional]  # noqa: E501

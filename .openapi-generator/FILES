@@ -112,6 +112,7 @@ Monei/model/payment_payment_method_sepa.py
 Monei/model/payment_payment_method_trustly.py
 Monei/model/payment_payment_methods.py
 Monei/model/payment_refund_reason.py
+Monei/model/payment_retry_advice.py
 Monei/model/payment_sequence.py
 Monei/model/payment_sequence_recurring.py
 Monei/model/payment_session_details.py
@@ -194,3 +195,4 @@ Monei/model_utils.py
 Monei/models/__init__.py
 Monei/rest.py
 test/__init__.py
+test/test_payment_retry_advice.py
