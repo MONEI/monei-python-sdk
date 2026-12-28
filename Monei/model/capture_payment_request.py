@@ -148,7 +148,7 @@ class CapturePaymentRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            amount (bool, date, datetime, dict, float, int, list, str, none_type): The amount to capture, which must be less than or equal to the original amount. Any additional amount will be automatically refunded. . [optional]  # noqa: E501
+            amount (bool, date, datetime, dict, float, int, list, str, none_type): The amount to capture, which must be less than or equal to the original amount. Any additional amount will be automatically refunded. Optional. Without it, MONEI captures the full authorized amount. . [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop("_check_type", True)
@@ -239,7 +239,7 @@ class CapturePaymentRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            amount (bool, date, datetime, dict, float, int, list, str, none_type): The amount to capture, which must be less than or equal to the original amount. Any additional amount will be automatically refunded. . [optional]  # noqa: E501
+            amount (bool, date, datetime, dict, float, int, list, str, none_type): The amount to capture, which must be less than or equal to the original amount. Any additional amount will be automatically refunded. Optional. Without it, MONEI captures the full authorized amount. . [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop("_check_type", True)

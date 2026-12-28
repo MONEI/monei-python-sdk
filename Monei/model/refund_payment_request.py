@@ -158,7 +158,7 @@ class RefundPaymentRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            amount (bool, date, datetime, dict, float, int, list, str, none_type): The amount to refund, which must be less than or equal to the original amount. . [optional]  # noqa: E501
+            amount (bool, date, datetime, dict, float, int, list, str, none_type): The amount to refund, which must be less than or equal to the original amount. Optional. Without it, MONEI refunds what has not been refunded yet. For a payment that was captured in part, always send `amount`. . [optional]  # noqa: E501
             refund_reason (PaymentRefundReason): [optional]  # noqa: E501
         """
 
@@ -250,7 +250,7 @@ class RefundPaymentRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            amount (bool, date, datetime, dict, float, int, list, str, none_type): The amount to refund, which must be less than or equal to the original amount. . [optional]  # noqa: E501
+            amount (bool, date, datetime, dict, float, int, list, str, none_type): The amount to refund, which must be less than or equal to the original amount. Optional. Without it, MONEI refunds what has not been refunded yet. For a payment that was captured in part, always send `amount`. . [optional]  # noqa: E501
             refund_reason (PaymentRefundReason): [optional]  # noqa: E501
         """
 
